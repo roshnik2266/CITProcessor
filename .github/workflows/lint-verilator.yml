@@ -1,0 +1,27 @@
+name: Run Custom Verilator Action
+
+on:
+  push:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+
+      - name: Run Custom Action
+        id: lint_result
+        uses: vharini777/verilator-lint@v1
+        with:
+          files: "src/good_counter.sv src/bad_counter.sv"
+          severity: warning
+
+      - name: Show Results
+        run: |
+          echo '${{ steps.lint_result.outputs.result }}'
