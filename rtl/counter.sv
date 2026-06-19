@@ -12,3 +12,5 @@ always_ff @(posedge clk or posedge rst) begin
 end
 
 endmodule
+//testing CODEOWNERS
+
